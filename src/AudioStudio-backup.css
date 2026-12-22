@@ -1,0 +1,172 @@
+
+.audio-studio {
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px;
+  color: #f5f5f7;
+  background: #101116;
+  box-sizing: border-box;
+}
+
+.audio-header {
+  margin-bottom: 30px;
+}
+
+.audio-kicker {
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.audio-header h1 {
+  margin: 12px 0;
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 800;
+}
+
+.audio-header h1 span {
+  color: #a78bfa;
+}
+
+.audio-header p,
+.audio-panel > p {
+  color: #999ba8;
+}
+
+.audio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #292a34;
+}
+
+.audio-tab {
+  padding: 12px 17px;
+  color: #b8b8c4;
+  background: #1b1c25;
+  border: 1px solid #30313d;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.audio-tab:hover {
+  border-color: #a78bfa;
+  color: white;
+}
+
+.audio-tab.active {
+  color: white;
+  background: #6541b8;
+  border-color: #a78bfa;
+}
+
+.audio-panel {
+  width: 100%;
+  max-width: 850px;
+  padding: 28px;
+  background: #191a22;
+  border: 1px solid #30313d;
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+.audio-panel h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 23px;
+}
+
+.audio-panel label {
+  display: block;
+  margin-top: 22px;
+  margin-bottom: 9px;
+  color: #dedee8;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.audio-panel input,
+.audio-panel select,
+.audio-panel textarea {
+  width: 100%;
+  padding: 14px;
+  color: white;
+  background: #101116;
+  border: 1px solid #373846;
+  border-radius: 9px;
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.audio-panel input:focus,
+.audio-panel select:focus,
+.audio-panel textarea:focus {
+  border-color: #a78bfa;
+}
+
+.audio-panel textarea {
+  resize: vertical;
+}
+
+.audio-panel select option {
+  background: #191a22;
+}
+
+.audio-primary,
+.audio-upload {
+  margin-top: 22px;
+  padding: 14px 22px;
+  color: white;
+  background: linear-gradient(135deg, #7045c5, #9b59d4);
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.audio-primary:hover,
+.audio-upload:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.audio-message {
+  margin-top: 18px;
+  color: #c4a7ff !important;
+}
+
+.audio-note {
+  margin-top: 20px;
+  color: #858694 !important;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.audio-player {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+  .audio-studio {
+    padding: 18px;
+  }
+
+  .audio-panel {
+    padding: 20px;
+  }
+
+  .audio-tab {
+    flex: 1 1 140px;
+  }
+}

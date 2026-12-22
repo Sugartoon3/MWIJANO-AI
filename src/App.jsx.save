@@ -1,0 +1,206 @@
+import './App.css'
+
+function App() {
+  const [prompt, setPrompt] = useState('')
+  const [style, setStyle] = useState('Sinema halisi')
+  const [imageName, setImageName] = useState('')
+  const [notice, setNotice] = useState('')
+  const fileInput = useRef(null)
+
+  const styles = [
+    ['🎬', 'Sinema halisi'],
+    ['✨', 'Fantasy'],
+    ['👻', 'Horror'],
+    ['🎨', 'Katuni'],
+    ['🚀', 'Sci-fi'],
+    ['💥', 'Action'],
+  ]
+
+  function handleFile(file) {
+    if (!file) return
+    if (!file.type.startsWith('image/')) {
+      setNotice('Tafadhali chagua faili la picha.')
+      return
+    }
+    setImageName(file.name)
+    setNotice('Picha imechaguliwa vizuri.')
+  }
+
+  function handleCreate() {
+    if (!prompt.trim()) {
+      setNotice('Andika kwanza maelekezo ya video unayotaka.')
+      return
+    }
+    setNotice(
+      'Muundo wa majaribio uko tayari. Huduma ya AI ya kutengeneza video bado haijaunganishwa.'
+    )
+  }
+
+  return (
+    <div className="app-shell">
+      <header className="topbar">
+        <a className="brand" href="#home">
+          <span className="brand-mark">M</span>
+          <span>MWIJANO<span className="brand-ai"> AI</span></span>
+        </a>
+
+        <nav className="navigation">
+          <a href="#home">Mwanzo</a>
+          <a href="#studio">Tengeneza video</a>
+          <a href="#gallery">Mifano</a>
+        </nav>
+
+        <button className="login-button" onClick={() => setNotice('Mfumo wa akaunti utaongezwa katika hatua inayofuata.')}>
+          Ingia <span>↗</span>
+        </button>
+      </header>
+
+      <main id="home">
+        <section className="hero">
+          <div className="hero-content">
+            <div className="eyebrow"><span /> UBUNIFU WAKO, BILA MIPAKA YA UBUNIFU</div>
+            <h1>Waza ulipo.<br /><span>Dunia ione</span><br />ulichonacho.</h1>
+            <p className="hero-description">
+              Geuza mawazo yako kuwa picha na video za kuvutia kwa msaada wa
+              akili unde. Wewe eleza tu unachotaka kuona.
+            </p>
+            <a className="primary-button" href="#studio">
+              Anza kuunda <span>↗</span>
+            </a>
+            <div className="hero-note">
+              <span className="sparkle">✦</span>
+              Mawazo yako. Ubunifu wako. Hadithi yako.
+            </div>
+          </div>
+
+          <div className="hero-art">
+            <div className="art-glow" />
+            <div className="art-scene">
+              <div className="scene-sun" />
+              <div className="mountain mountain-back" />
+              <div className="mountain mountain-front" />
+              <div className="scene-person"><span /></div>
+              <div className="scene-caption">
+                <span className="live-dot" /> TASWIRA YA MAWAZO YAKO
+              </div>
+              <div className="scene-tag">MWIJANO ORIGINALS</div>
+            </div>
+            <div className="floating-card">
+              <span className="floating-icon">✧</span>
+              <span><strong>Wazo lako, uhalisia mpya</strong><small>Ubunifu unaoanza na wewe</small></span>
+            </div>
+          </div>
+        </section>
+
+        <section className="benefits">
+          <div><span>✧</span><p><strong>Wazia chochote</strong><small>Eleza hadithi yako kwa maneno</small></p></div>
+          <div><span>▧</span><p><strong>Ongeza picha yako</strong><small>Anza na picha ya mhusika</small></p></div>
+          <div><span>▶</span><p><strong>Unda kwa mtindo wako</strong><small>Chagua mwonekano unaotaka</small></p></div>
+        </section>
+
+        <section className="studio-section" id="studio">
+          <div className="section-heading">
+            <div>
+              <span className="section-kicker">STUDIO YA UBUNIFU</span>
+              <h2>Tuunde kitu cha <span>ajabu.</span></h2>
+              <p>Andika wazo lako, chagua mtindo na tuandae ombi lako la video.</p>
+            </div>
+            <span className="beta-badge">TOLEO LA MAJARIBIO</span>
+          </div>
+
+          <div className="studio-grid">
+            <div className="creation-panel">
+              <label htmlFor="video-prompt">1. Una wazo gani la video?</label>
+              <textarea
+                id="video-prompt"
+                value={prompt}
+                onChange={(event) => setPrompt(event.target.value)}
+                placeholder="Mfano: Basi la kisasa likipita kwenye barabara za Tabora wakati wa machweo, kwa ubora wa sinema..."
+                rows={5}
+              />
+
+              <div className="label-row">
+                <label>2. Chagua mtindo</label>
+                <span>Chagua mmoja</span>
+              </div>
+              <div className="style-grid">
+                {styles.map(([icon, name]) => (
+                  <button
+                    key={name}
+                    className={`style-option ${style === name ? 'selected' : ''}`}
+                    onClick={() => setStyle(name)}
+                    type="button"
+                  >
+                    <span>{icon}</span>{name}
+                  </button>
+                ))}
+              </div>
+
+              <label>3. Ongeza picha ya kuanzia (si lazima)</label>
+              <input
+                ref={fileInput}
+                type="file"
+                accept="image/*"
+                hidden
+                onChange={(event) => handleFile(event.target.files?.[0])}
+              />
+              <button className="upload-area" onClick={() => fileInput.current?.click()} type="button">
+                <span className="upload-icon">↑</span>
+                <strong>{imageName || 'Bonyeza hapa kuchagua picha'}</strong>
+                <small>PNG, JPG au WEBP · Picha ya mhusika au mandhari</small>
+              </button>
+
+              <button className="create-button" onClick={handleCreate}>
+                ✦ Andaa ombi la video <span>→</span>
+              </button>
+              {notice && <p className="notice" role="status">{notice}</p>}
+              <p className="privacy-note">Picha yako haitapakiwa kwenye seva katika toleo hili la majaribio.</p>
+            </div>
+
+            <aside className="preview-panel">
+              <div className="preview-top"><span>MUONEKANO WA OMBI</span><span className="preview-status">● Tayari</span></div>
+              <div className="preview-art">
+                <div className="preview-orb" />
+                <div className="preview-hills" />
+                <span className="preview-play">✦</span>
+              </div>
+              <div className="preview-details">
+                <span className="section-kicker">WAZIA KISHA UNDA</span>
+                <h3>{style}</h3>
+                <p>{prompt.trim() || 'Maelezo ya video yako yataonekana hapa utakapoanza kuandika.'}</p>
+                <div className="preview-meta"><span>✦ {style}</span><span>Video · AI</span></div>
+              </div>
+              <div className="preview-warning">
+                <span>ⓘ</span>
+                <p><strong>Hatua ya maandalizi</strong><br />AI ya kutengeneza video itaunganishwa katika hatua inayofuata.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section className="gallery-section" id="gallery">
+          <div className="section-heading">
+            <div>
+              <span className="section-kicker">MSUKUMO WA UBUNIFU</span>
+              <h2>Hadithi <span>hazina mwisho.</span></h2>
+            </div>
+          </div>
+          <div className="gallery-grid">
+            <article className="gallery-card gallery-one"><span>01 / SINEMA</span><strong>Safari ya machweo</strong></article>
+            <article className="gallery-card gallery-two"><span>02 / FANTASY</span><strong>Dunia nyingine</strong></article>
+            <article className="gallery-card gallery-three"><span>03 / SCI-FI</span><strong>Kesho inaanza leo</strong></article>
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer">
+        <a className="brand" href="#home"><span className="brand-mark">M</span><span>MWIJANO<span className="brand-ai"> AI</span></span></a>
+        <p>Waza ulipo. Dunia ione ulichonacho.</p>
+        <span>© 2026 MWIJANO AI · Mwanzo wa ubunifu</span>
+      </footer>
+    </div>
+  )
+}
+
+export default App
+
