@@ -1540,3 +1540,104 @@ h1, h2, h3, p { margin-top: 0; }
     height: 34px;
   }
 }
+
+/* MWIJANO AI — DASHBOARD COLOR THEME */
+.dashboard-layout.view-dashboard {
+  --bg: #080b19;
+  --sidebar: #0e0e20;
+  --panel: #101527;
+  --field: #0a0f20;
+  --border: #222a3f;
+  --cyan: #00dcdf;
+  --purple: #9d69fd;
+  --text: #f1f3fa;
+  --muted: #8b93aa;
+  --gradient: linear-gradient(90deg, #00d5e2, #9d69fd);
+
+  background: var(--bg) !important;
+  color: var(--text);
+}
+
+.view-dashboard .dashboard-sidebar {
+  background: var(--sidebar) !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+.view-dashboard .dashboard-workspace,
+.view-dashboard .dashboard-page {
+  background: var(--bg) !important;
+  color: var(--text);
+}
+
+.view-dashboard .topbar {
+  background: var(--sidebar) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.view-dashboard .dashboard-welcome,
+.view-dashboard .dashboard-stat,
+.view-dashboard .dashboard-service,
+.view-dashboard .dashboard-recent-empty {
+  background: var(--panel) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 14px;
+  color: var(--text);
+}
+
+.view-dashboard .dashboard-welcome h1,
+.view-dashboard .dashboard-service h3,
+.view-dashboard .dashboard-section-title {
+  color: var(--text);
+}
+
+.view-dashboard .dashboard-welcome p,
+.view-dashboard .dashboard-stat small,
+.view-dashboard .dashboard-stat span,
+.view-dashboard .dashboard-service p,
+.view-dashboard .dashboard-recent-empty p,
+.view-dashboard .account-info span {
+  color: var(--muted) !important;
+}
+
+.view-dashboard .dashboard-stat strong,
+.view-dashboard .dashboard-service-icon,
+.view-dashboard .section-kicker,
+.view-dashboard .brand-ai,
+.view-dashboard .account-avatar {
+  color: var(--cyan) !important;
+}
+
+.view-dashboard .dashboard-sidebar-menu button {
+  color: var(--muted);
+}
+
+.view-dashboard .dashboard-sidebar-menu button.active,
+.view-dashboard .dashboard-sidebar-menu button:hover {
+  color: var(--cyan) !important;
+  background: #00dcdf14 !important;
+  border-color: #00dcdf35 !important;
+}
+
+.view-dashboard .dashboard-page button:not(.brand),
+.view-dashboard .login-button {
+  background: var(--gradient) !important;
+  color: #080b19 !important;
+  border: none !important;
+  font-weight: 700;
+}
+
+.view-dashboard .brand-mark {
+  background: var(--gradient) !important;
+  color: #080b19 !important;
+  box-shadow: none;
+}
+
+.view-dashboard .dashboard-recent-header button {
+  background: transparent !important;
+  color: var(--cyan) !important;
+}
+
+.view-dashboard .footer {
+  border-color: var(--border);
+  color: var(--muted);
+}
