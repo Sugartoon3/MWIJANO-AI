@@ -1,6 +1,7 @@
 
 import { useRef, useState } from 'react'
 import './ImageStudio.css'
+import { generateMock } from './ai'
 
 function ImageStudio() {
   const [mode, setMode] = useState('generate')
@@ -15,6 +16,7 @@ function ImageStudio() {
   const [activeTab, setActiveTab] = useState('all')
   const [notice, setNotice] = useState('')
   const fileRef = useRef(null)
+  const [loading, setLoading] = useState(false)
 
   const models = [
     'MWIJANO Image Pro',
@@ -51,13 +53,18 @@ function ImageStudio() {
     })
   }
 
-  function createImageRequest() {
+  async function createImageRequest() {
     if (!prompt.trim()) {
       setNotice('Tafadhali andika maelezo ya picha unayotaka.')
       return
     }
 
-    setNotice('Muundo wa ombi lako uko tayari. Huduma ya AI itaunganishwa baadaye.')
+    setLoading(true)
+    setNotice('Inatengeneza...')
+    const made = await generateMock({ prompt, ratio: aspectRatio, count: Number(imageCount) })
+    setResults(old => [...made, ...old])
+    setLoading(false)
+    setNotice('Mfano wa majaribio umeongezwa (si AI halisi bado).')
   }
 
   return (
@@ -259,8 +266,9 @@ Mfano: Picha ya sinema ya kijana wa Kitanzania akiwa amesimama kwenye barabara y
               type="button"
               className="image-create-button"
               onClick={createImageRequest}
+              disabled={loading}
             >
-              ✦ Create Image
+              {loading ? 'Inatengeneza...' : '✦ Create Image'}
             </button>
           </div>
 

@@ -36,6 +36,16 @@ function App() {
   const [notificationsEnabled, setNotificationsEnabled] = useState(true)
   const [defaultAIModel, setDefaultAIModel] = useState('MWIJANO AI')
 
+  const [visited, setVisited] = useState([])
+  const [openedProject, setOpenedProject] = useState(null)
+  if (['video', 'audio', 'image'].includes(activeView) && !visited.includes(activeView)) {
+    setVisited([...visited, activeView])
+  }
+
+  function saveVideoProject(project) {
+    setProjects(current => [project, ...current.filter(item => item.id !== project.id)])
+  }
+
   useEffect(() => {
     localStorage.setItem('mwijano-ai-projects', JSON.stringify(projects))
   }, [projects])
@@ -196,7 +206,12 @@ function App() {
                     <span className="dashboard-service-icon">🎬</span><h3>{project.name}</h3><p>{(project.scenes || []).length} Scenes</p>
                     <small>Imehifadhiwa: {new Date(project.savedAt).toLocaleDateString()}</small>
                     <div className="project-actions">
-                      <button type="button" onClick={() => setActiveView('video')}>↗ Fungua</button>
+                      <button type="button" onClick={() => {
+                        if (visited.includes('video') && !window.confirm('Kazi isiyohifadhiwa kwenye Video Studio itapotea. Uendelee?')) return
+                        setOpenedProject({ ...project })
+                        setVisited(current => current.filter(view => view !== 'video'))
+                        setActiveView('video')
+                      }}>↗ Fungua</button>
                       <button type="button" onClick={() => {
                         const newName = window.prompt('Andika jina jipya la mradi:', project.name)
                         if (newName && newName.trim()) setProjects(current => current.map(item => item.id === project.id ? { ...item, name: newName.trim() } : item))
@@ -213,14 +228,24 @@ function App() {
           </section>
         )}
 
+        {visited.includes('video') && (
+          <div style={{ display: activeView === 'video' ? 'contents' : 'none' }}>
+            <VideoStudio key={openedProject?.id || 'new'} initialProject={openedProject} onSave={saveVideoProject} />
+          </div>
+        )}
+        {visited.includes('audio') && (
+          <div style={{ display: activeView === 'audio' ? 'contents' : 'none' }}>
+            <AudioStudio active={activeView === 'audio'} />
+          </div>
+        )}
+        {visited.includes('image') && (
+          <div style={{ display: activeView === 'image' ? 'contents' : 'none' }}>
+            <ImageStudio />
+          </div>
+        )}
+
         {activeView === 'admin' ? (
           <AdminDashboard projects={projects} scenes={scenes} onBack={() => setActiveView('dashboard')} />
-        ) : activeView === 'video' ? (
-          <VideoStudio />
-        ) : activeView === 'audio' ? (
-          <AudioStudio />
-        ) : activeView === 'image' ? (
-          <ImageStudio />
         ) : activeView === 'library' ? (
           <section className="dashboard-page dashboard-placeholder">
             <span className="section-kicker">MWIJANO AI WORKSPACE</span><h1>Media Library</h1><p>Faili na media utakazotumia kwenye miradi yako zitaonekana hapa.</p>

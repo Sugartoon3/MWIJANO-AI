@@ -74,7 +74,7 @@ function downloadBlob(blob, filename) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
-function AudioStudio() {
+function AudioStudio({ active = true }) {
   const [tab, setTab] = useState('music')
   const [tracks, setTracks] = useState([])
   const [bpm, setBpm] = useState(124)
@@ -835,6 +835,7 @@ function AudioStudio() {
   }
 
   useEffect(() => {
+    if (!active) { if (playing) pausePlayback(); return }
     const onKeyDown = event => {
       const tag = event.target?.tagName?.toLowerCase()
       const typing = ['input', 'textarea', 'select'].includes(tag) || event.target?.isContentEditable

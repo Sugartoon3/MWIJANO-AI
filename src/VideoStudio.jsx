@@ -1,20 +1,44 @@
 import { useRef, useState } from 'react'
 import './VideoStudio.css'
+import { generateMock } from './ai'
 
-export default function VideoStudio() {
-  const [mode, setMode] = useState('generate')
-  const [prompt, setPrompt] = useState('')
-  const [model, setModel] = useState('MWIJANO VIDEO 1.0')
-  const [ratio, setRatio] = useState('16:9')
-  const [resolution, setResolution] = useState('1080p')
-  const [duration, setDuration] = useState('5 seconds')
+export default function VideoStudio({ initialProject, onSave }) {
+  const [mode, setMode] = useState(initialProject?.mode || 'generate')
+  const [prompt, setPrompt] = useState(initialProject?.prompt || '')
+  const [model, setModel] = useState(initialProject?.model || 'MWIJANO VIDEO 1.0')
+  const [ratio, setRatio] = useState(initialProject?.ratio || '16:9')
+  const [resolution, setResolution] = useState(initialProject?.resolution || '1080p')
+  const [duration, setDuration] = useState(initialProject?.duration || '5 seconds')
   const [reference, setReference] = useState(null)
   const [video, setVideo] = useState(null)
   const [toolsOpen, setToolsOpen] = useState(false)
   const [editorOpen, setEditorOpen] = useState(false)
   const [extendPrompt, setExtendPrompt] = useState('')
+  const [loading, setLoading] = useState(false)
+  const [result, setResult] = useState(null)
   const imageInput = useRef(null)
   const videoInput = useRef(null)
+
+  const [projectId] = useState(() => initialProject?.id || `video-${Date.now()}`)
+  const [projectName, setProjectName] = useState(initialProject?.name || '')
+  const [saved, setSaved] = useState('')
+
+  const saveProject = () => {
+    const name = projectName.trim() || window.prompt('Jina la mradi:')?.trim()
+    if (!name) return
+    setProjectName(name)
+    onSave({ ...initialProject, id: projectId, name, savedAt: new Date().toISOString(), mode, prompt, model, ratio, resolution, duration })
+    setSaved('Imehifadhiwa ✓ (picha na video hazihifadhiwi bado)')
+  }
+
+  const generate = async () => {
+    if (!prompt.trim()) return alert('Andika maelezo kwanza.')
+    setMode('generate')
+    setLoading(true)
+    const [made] = await generateMock({ prompt, ratio })
+    setResult(made)
+    setLoading(false)
+  }
 
   const handleImage = (event) => {
     const file = event.target.files?.[0]
@@ -35,7 +59,7 @@ export default function VideoStudio() {
     <section className="video-studio">
       <header className="vs-topbar">
         <div><span className="vs-kicker">MWIJANO AI WORKSPACE</span><h1>Video Studio</h1></div>
-        <div className="vs-top-actions"><span className="vs-status"><i /> Workspace Ready</span><button className="vs-icon-button" title="Settings">⚙</button></div>
+        <div className="vs-top-actions">{saved && <small role="status">{saved}</small>}<button className="vs-upload-main" type="button" onClick={saveProject}>💾 Hifadhi Mradi</button><span className="vs-status"><i /> Workspace Ready</span><button className="vs-icon-button" title="Settings">⚙</button></div>
       </header>
 
       <div className="vs-mode-tabs">
@@ -46,7 +70,8 @@ export default function VideoStudio() {
 
       <div className="vs-workspace">
         <div className="vs-canvas">
-          {mode === 'edit' && video ? <video src={video} controls className="vs-preview-video" />
+          {mode === 'generate' && result ? <img src={result.url} alt="Mfano wa majaribio" className="vs-reference-preview" />
+            : mode === 'edit' && video ? <video src={video} controls className="vs-preview-video" />
             : reference && mode === 'generate' ? <img src={reference} alt="Reference" className="vs-reference-preview" />
             : <div className="vs-empty">
                 <div className="vs-empty-icon">▶</div>
@@ -76,7 +101,7 @@ export default function VideoStudio() {
                 <label className="vs-select-wrap"><span>◷</span><select value={duration} onChange={(e) => setDuration(e.target.value)} aria-label="Muda"><option>5 seconds</option><option>10 seconds</option><option>15 seconds</option></select></label>
                 <label className="vs-select-wrap"><span>▣</span><select value={ratio} onChange={(e) => setRatio(e.target.value)} aria-label="Uwiano"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:3</option><option>21:9</option></select></label>
               </div>
-              <button className="vs-generate-button" type="button" onClick={() => alert('Video generation itaunganishwa baada ya kuweka AI API.')}>Generate <span>✦</span></button>
+              <button className="vs-generate-button" type="button" onClick={generate} disabled={loading}>{loading ? 'Inatengeneza...' : 'Generate'} <span>✦</span></button>
             </div>
           </div>
 
