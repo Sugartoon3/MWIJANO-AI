@@ -50,7 +50,7 @@ export default function HomePage({ onEnterApp = () => {}, onLogin = () => {} }) 
     <main className="mw-home">
       <header className="mw-header">
         <a className="mw-brand" href="#home">
-          <span className="mw-brand-mark">M</span>
+          <img className="mw-logo-image" src="/logo-ma.png" alt="MWIJANO AI Logo" />
           <span>MWIJANO<span className="mw-brand-ai"> AI</span></span>
         </a>
 
@@ -109,7 +109,7 @@ export default function HomePage({ onEnterApp = () => {}, onLogin = () => {} }) 
 
           <div className="mw-main-orb">
             <div className="mw-orb-inner">
-              <span className="mw-orb-symbol">M</span>
+              <img className="mw-orb-logo" src="/logo-ma.png" alt="MA Logo" />
               <span className="mw-orb-name">MWIJANO AI</span>
               <span className="mw-orb-caption">CREATE WITHOUT LIMITS</span>
             </div>
@@ -197,7 +197,7 @@ export default function HomePage({ onEnterApp = () => {}, onLogin = () => {} }) 
 
       <footer className="mw-footer">
         <a className="mw-brand" href="#home">
-          <span className="mw-brand-mark">M</span>
+          <img className="mw-logo-image" src="/logo-ma.png" alt="MWIJANO AI Logo" />
           <span>MWIJANO<span className="mw-brand-ai"> AI</span></span>
         </a>
         <span className="mw-footer-copy">© {new Date().getFullYear()} MWIJANO AI. All rights reserved.</span>
